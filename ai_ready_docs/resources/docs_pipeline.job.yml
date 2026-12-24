@@ -1,0 +1,27 @@
+# Loads PDFs into the bronze table, then parses them into the silver table.
+# No schedule: it runs only when someone starts it.
+
+resources:
+  jobs:
+    docs_pipeline:
+      name: docs_pipeline
+      performance_target: STANDARD
+
+      tasks:
+        - task_key: ingest
+          spark_python_task:
+            python_file: ../src/docs_ai/ingest.py
+            parameters:
+              - ${workspace.file_path}/phase1.sql
+          environment_key: default
+
+        - task_key: parse
+          depends_on:
+            - task_key: ingest
+          notebook_task:
+            notebook_path: ../src/docs_ai/parse_pdfs.py
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
