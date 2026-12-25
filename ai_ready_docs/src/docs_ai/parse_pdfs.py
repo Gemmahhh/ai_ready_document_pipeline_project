@@ -22,6 +22,9 @@ MAX_FILES_PER_RUN = 5
 
 
 def clean(text: str) -> str:
+    # Some WHO fonts store the "at least" sign as a micro sign. A micro sign never
+    # comes before a number in normal text, so this swap is safe.
+    text = re.sub(r"[\u00b5\u03bc]\s*(?=\d)", "\u2265 ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 

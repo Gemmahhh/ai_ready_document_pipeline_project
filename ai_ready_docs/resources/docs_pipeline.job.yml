@@ -1,4 +1,5 @@
-# Loads PDFs into the bronze table, then parses them into the silver table.
+# Loads PDFs into the bronze table, parses them into the silver table, then uses
+# an AI model to extract recommendations into the gold tables.
 # No schedule: it runs only when someone starts it.
 
 resources:
@@ -20,6 +21,16 @@ resources:
             - task_key: ingest
           notebook_task:
             notebook_path: ../src/docs_ai/parse_pdfs.py
+
+        - task_key: extract
+          depends_on:
+            - task_key: parse
+          notebook_task:
+            notebook_path: ../src/docs_ai/extract.py
+            base_parameters:
+              model: "databricks-meta-llama-3-3-70b-instruct"
+              file_filter: ".pdf"
+              max_requests: "50"
 
       environments:
         - environment_key: default
