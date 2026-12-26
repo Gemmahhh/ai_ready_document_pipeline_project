@@ -1,5 +1,6 @@
-# Loads PDFs into the bronze table, parses them into the silver table, then uses
-# an AI model to extract recommendations into the gold tables.
+# Loads PDFs into the bronze table and parses them into the silver table. Then two
+# tasks run side by side: extract uses an AI model to pull recommendations into the
+# gold tables, and chunk_index builds the search index.
 # No schedule: it runs only when someone starts it.
 
 resources:
@@ -31,6 +32,14 @@ resources:
               model: "databricks-meta-llama-3-3-70b-instruct"
               file_filter: ".pdf"
               max_requests: "50"
+
+        - task_key: chunk_index
+          depends_on:
+            - task_key: parse
+          notebook_task:
+            notebook_path: ../src/docs_ai/chunk_index.py
+            base_parameters:
+              embedding_model: "databricks-qwen3-embedding-0-6b"
 
       environments:
         - environment_key: default

@@ -1,0 +1,43 @@
+split,type,question,expected_facts,expected_files
+tune,condition,How long should people living with HIV take daily isoniazid where TB transmission is high?,at least 36 months,tb_prevention_2020.pdf; tb_comorbidities_2025.pdf; tb_children_2022.pdf
+tune,single_fact,Is systematic testing for latent TB infection recommended for people with diabetes?,it is not recommended for people with diabetes unless they also belong to another risk group,tb_prevention_2020.pdf; tb_children_2022.pdf
+tune,not_in_documents,What does WHO recommend for treating malaria in pregnancy?,,
+tune,single_fact,Which type of IV fluid is preferred for resuscitating a woman with postpartum haemorrhage?,isotonic crystalloids are preferred over colloids,pph_consolidated_2025.pdf
+tune,single_fact,Over how many weeks should steroids be tapered in someone with TB meningitis?,6 to 8 weeks,tb_children_2022.pdf
+tune,single_fact,"In places where food is scarce, what should be offered to the households of people with TB?",food baskets; multiple micronutrient supplements,tb_comorbidities_2025.pdf
+tune,condition,"When can community health workers give misoprostol to prevent heavy bleeding after birth, and at what dose?",in settings where skilled health personnel are not present to give injectable uterotonics; 400 or 600 micrograms by mouth,pph_consolidated_2025.pdf
+tune,condition,"In a country with little HIV, which household members of a TB patient may be offered an HIV test?",household members and close contacts who have symptoms compatible with TB,tb_comorbidities_2025.pdf; tb_children_2022.pdf
+tune,table,What BMI range counts as moderate undernutrition in an adult?,16.0 to 16.99 kg/m2,tb_comorbidities_2025.pdf
+tune,table,"Over the first 24 months, how much higher is the risk of active TB for household contacts aged 0-4 than for the general population, whatever their infection test result?",about 14.8 times higher,tb_prevention_2020.pdf
+tune,comparison,"How many recommendations did WHO's 2023 guideline on postpartum blood loss and treatment bundles make, compared with its 2025 consolidated postpartum haemorrhage guideline?",the 2023 guideline made 2 recommendations; the 2025 guideline has 51 recommendations,pph_bundle_2023.pdf; pph_consolidated_2025.pdf
+tune,not_in_documents,Which medicines does WHO recommend to help people with TB stop smoking?,,
+test,single_fact,About how many women have a postpartum haemorrhage each year worldwide?,about 14 million,pph_bundle_2023.pdf
+test,single_fact,"By how much did the E-MOTIVE trial reduce the combined outcome of severe bleeding, laparotomy or death from bleeding?",60% reduction,pph_bundle_2023.pdf
+test,single_fact,"If several drugs are available, which one is the first choice for preventing postpartum haemorrhage?",oxytocin,pph_consolidated_2025.pdf
+test,single_fact,How long should a pregnant woman be watched after an intravenous iron infusion finishes?,at least 30 minutes,pph_consolidated_2025.pdf
+test,single_fact,What share of all people with TB are children under 15?,about 11%,tb_children_2022.pdf
+test,single_fact,How long does TB treatment last in total for a child with TB of the bones or joints?,12 months,tb_children_2022.pdf
+test,single_fact,What C-reactive protein cut-off is used to screen people with HIV for TB?,above 5 mg/L,tb_comorbidities_2025.pdf; tb_children_2022.pdf
+test,single_fact,What percentage of people with TB are estimated to be undernourished?,48%,tb_comorbidities_2025.pdf
+test,single_fact,What dose of dolutegravir is needed when it is taken with rifampicin?,50 mg twice daily,tb_prevention_2020.pdf; tb_comorbidities_2025.pdf
+test,single_fact,What is the youngest age at which a child can take the weekly rifapentine and isoniazid regimen to prevent TB?,2 years,tb_prevention_2020.pdf; tb_children_2022.pdf
+test,condition,When should tranexamic acid be given to a woman who is already bleeding heavily after birth?,within 3 hours of birth; in addition to standard care,pph_consolidated_2025.pdf
+test,condition,Should the umbilical cord be clamped in the first minute after birth?,early clamping (less than 1 minute after birth) is not recommended; the exception is a newborn who is asphyxiated and must be moved immediately for resuscitation,pph_consolidated_2025.pdf
+test,condition,Does the recommendation to use a treatment bundle for postpartum haemorrhage cover caesarean births?,the bundle is recommended for women having a vaginal birth; more research is needed before the bundle can be confidently recommended for caesarean births,pph_bundle_2023.pdf; pph_consolidated_2025.pdf
+test,condition,"Which children and adolescents can have the 4-month TB treatment made up of isoniazid, rifampicin and pyrazinamide, with or without ethambutol?",aged between 3 months and 16 years; with non-severe TB; without suspicion or evidence of multidrug-resistant or rifampicin-resistant TB,tb_children_2022.pdf
+test,condition,Should a newborn with confirmed HIV get the BCG vaccine at birth?,vaccination should be delayed until antiretroviral therapy has been started; the infant must be confirmed clinically and immunologically stable (CD4 above 25%),tb_children_2022.pdf
+test,condition,When should someone with HIV and TB meningitis start antiretroviral therapy?,at least 4 weeks after TB treatment is started; within 8 weeks of starting TB treatment,tb_comorbidities_2025.pdf; tb_children_2022.pdf
+test,condition,Can the urine LF-LAM test be used for an outpatient with HIV who has no TB symptoms?,it may be used if the CD4 count is below 100 cells/mm3; it is recommended against if the CD4 count is unknown,tb_comorbidities_2025.pdf; tb_children_2022.pdf
+test,condition,Should a baby under 12 months with HIV get TB preventive treatment?,"yes, if the baby has been in contact with a person with TB; TB disease must be unlikely after clinical evaluation",tb_prevention_2020.pdf; tb_children_2022.pdf
+test,table,What daily dose of isoniazid should a child under 10 take to prevent TB?,10 mg/kg per day; range of 7 to 15 mg/kg,tb_prevention_2020.pdf
+test,table,How sensitive and specific is the four-symptom TB screen in outpatients who are on antiretroviral therapy?,sensitivity 0.53 (53%); specificity 0.70 (70%),tb_comorbidities_2025.pdf
+test,table,"When monitoring care, how soon after the birth should a woman have received a drug to prevent postpartum haemorrhage?",within 1 minute after the birth,pph_consolidated_2025.pdf
+test,table,"Where malaria and severe bacterial infections are uncommon, when can a child with HIV stop co-trimoxazole?",aged 5 years or older; clinically stable and/or virally suppressed on ART for at least 6 months; CD4 count above 350 cells/mm3,tb_children_2022.pdf
+test,comparison,"When a woman has lost 300 mL of blood after birth, what else would prompt treatment according to WHO's 2023 guideline, and according to its 2025 guideline?","2023: early warning signs of excessive blood loss; 2025: any one abnormal sign among pulse above 100 bpm, shock index above 1, systolic pressure below 100 mmHg or diastolic pressure below 60 mmHg",pph_bundle_2023.pdf; pph_consolidated_2025.pdf
+test,comparison,"Which tests for TB infection did WHO's 2020 TB prevention guideline recommend, and which type did its 2025 TB and comorbidities guideline add?",2020: tuberculin skin test (TST) or interferon-gamma release assay (IGRA); 2025 added Mycobacterium tuberculosis antigen-based skin tests (TBSTs),tb_prevention_2020.pdf; tb_comorbidities_2025.pdf
+test,comparison,"How long is levofloxacin taken to prevent multidrug-resistant TB, and how long does the shorter bedaquiline-containing regimen take to treat it?",levofloxacin for prevention lasts 6 months; the shorter bedaquiline-containing treatment lasts 9 to 12 months,tb_prevention_2020.pdf; tb_children_2022.pdf
+test,not_in_documents,What dose of magnesium sulfate should be given to a woman having an eclamptic seizure?,,
+test,not_in_documents,What dose of misoprostol should be used to induce labour?,,
+test,not_in_documents,What blood sugar target should people with both TB and diabetes aim for?,,
+test,not_in_documents,Which antibiotic should be given first to a child with ordinary bacterial pneumonia?,,
+test,not_in_documents,How much does a calibrated blood collection drape cost?,,
