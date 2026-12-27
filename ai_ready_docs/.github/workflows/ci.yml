@@ -1,0 +1,18 @@
+name: checks
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: Look for coding mistakes
+        run: uvx ruff check src/docs_ai unit_tests --select E9,F --ignore F821,F841
+      - name: Run the tests
+        run: uvx --python 3.12 --with pymupdf --with pydantic --with mlflow-skinny pytest unit_tests -q

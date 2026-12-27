@@ -1,13 +1,31 @@
 # Loads PDFs into the bronze table and parses them into the silver table. Then two
 # tasks run side by side: extract uses an AI model to pull recommendations into the
 # gold tables, and chunk_index builds the search index.
-# No schedule: it runs only when someone starts it.
+# Then data_checks tests the tables and decides if the answers need scoring again.
+# If they do, evaluate scores them and quality_gate compares them with the baseline.
+# The weekly schedule is paused: until it is turned on, the job runs only when
+# someone starts it. Set force_eval to "true" to score even if nothing changed.
 
 resources:
   jobs:
     docs_pipeline:
       name: docs_pipeline
       performance_target: STANDARD
+      max_concurrent_runs: 1
+
+      parameters:
+        - name: force_eval
+          default: "false"
+
+      email_notifications:
+        on_failure:
+          - okpeamaka8@gmail.com
+
+      # Mondays at 06:17 Lagos time.
+      schedule:
+        quartz_cron_expression: "0 17 6 ? * MON"
+        timezone_id: "Africa/Lagos"
+        pause_status: PAUSED
 
       tasks:
         - task_key: ingest
@@ -40,6 +58,51 @@ resources:
             notebook_path: ../src/docs_ai/chunk_index.py
             base_parameters:
               embedding_model: "databricks-qwen3-embedding-0-6b"
+
+        - task_key: data_checks
+          depends_on:
+            - task_key: extract
+            - task_key: chunk_index
+          max_retries: 0
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/docs_ai/data_checks.py
+
+        - task_key: needs_eval
+          depends_on:
+            - task_key: data_checks
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.data_checks.values.needs_eval}}"
+            right: "true"
+
+        - task_key: evaluate
+          depends_on:
+            - task_key: needs_eval
+              outcome: "true"
+          max_retries: 0
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/docs_ai/evaluate.py
+            base_parameters:
+              split: test
+              setups: hybrid_k5
+              judge_model: databricks-gpt-oss-120b
+
+        - task_key: quality_gate
+          depends_on:
+            - task_key: evaluate
+          max_retries: 0
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: ../src/docs_ai/quality_gate.py
+            base_parameters:
+              setup: hybrid_k5
+              baseline_correct: "18"
+              baseline_right_file: "24"
+              baseline_declined: "5"
+              allowed_drop: "2"
+              fingerprint: "{{tasks.data_checks.values.fingerprint}}"
 
       environments:
         - environment_key: default
