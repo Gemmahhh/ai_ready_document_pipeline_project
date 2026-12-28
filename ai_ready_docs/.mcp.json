@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "guidelines": {
+      "command": "uv",
+      "args": ["run", "--script", "mcp_server/server.py"],
+      "env": {
+        "DATABRICKS_CONFIG_PROFILE": "DEFAULT"
+      }
+    }
+  }
+}

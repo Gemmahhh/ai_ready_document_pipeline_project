@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - name: Look for coding mistakes
-        run: uvx ruff check src/docs_ai unit_tests --select E9,F --ignore F821,F841
+        run: uvx ruff check src/docs_ai mcp_server unit_tests --select E9,F --ignore F821,F841
       - name: Run the tests
-        run: uvx --python 3.12 --with pymupdf --with pydantic --with mlflow-skinny pytest unit_tests -q
+        run: >-
+          uvx --python 3.12 --with pymupdf --with pydantic --with mlflow-skinny --with "mcp>=2,<3" pytest unit_tests -q
