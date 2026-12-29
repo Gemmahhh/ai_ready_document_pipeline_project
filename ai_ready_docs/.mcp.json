@@ -4,7 +4,7 @@
       "command": "uv",
       "args": ["run", "--script", "mcp_server/server.py"],
       "env": {
-        "DATABRICKS_CONFIG_PROFILE": "DEFAULT"
+        "DATABRICKS_CONFIG_PROFILE": "dbc-1e3e2250-e2f6"
       }
     }
   }
